@@ -1,0 +1,7 @@
+Image used for demonstration of color vision deficiency types sourced from https://pdimagearchive.org/images/d884441d-a012-490f-8d36-1c8a7d1a1920/
+Altered by https://www.color-blindness.com/coblis-color-blindness-simulator/
+
+Sound effect samples obtained from freesound.org, modified by me
+https://freesound.org/people/thomasanthony321/sounds/682772/
+https://freesound.org/people/Ev3nIfItKillsME/sounds/163448/
+https://freesound.org/people/collinb1000/sounds/634845/

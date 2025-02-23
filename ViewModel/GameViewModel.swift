@@ -16,6 +16,8 @@ class GameViewModel: ObservableObject {
     
     var resetTimer: Bool = false
     
+    @Published var currentInfoDialog: ColorblindnessType? = nil
+    
     init() {
         generateNewGrid()
     }

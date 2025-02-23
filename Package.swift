@@ -8,13 +8,13 @@ import PackageDescription
 import AppleProductTypes
 
 let package = Package(
-    name: "Cardblind",
+    name: "Tileblind",
     platforms: [
         .iOS("18.1")
     ],
     products: [
         .iOSApplication(
-            name: "Cardblind",
+            name: "Tileblind",
             targets: ["AppModule"],
             displayVersion: "1.0",
             bundleVersion: "1",

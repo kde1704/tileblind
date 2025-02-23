@@ -6,10 +6,10 @@
 	<dict>
 		<key>manifestData</key>
 		<data>
-		eyJkZXBlbmRlbmNpZXMiOltdLCJkaXNwbGF5TmFtZSI6IkNhcmRibGluZCIs
+		eyJkZXBlbmRlbmNpZXMiOltdLCJkaXNwbGF5TmFtZSI6IlRpbGVibGluZCIs
 		InBhY2thZ2VLaW5kIjp7InJvb3QiOnt9fSwicGxhdGZvcm1zIjpbeyJvcHRp
 		b25zIjpbXSwicGxhdGZvcm1OYW1lIjoiaW9zIiwidmVyc2lvbiI6IjE4LjEi
-		fV0sInByb2R1Y3RzIjpbeyJuYW1lIjoiQ2FyZGJsaW5kIiwic2V0dGluZ3Mi
+		fV0sInByb2R1Y3RzIjpbeyJuYW1lIjoiVGlsZWJsaW5kIiwic2V0dGluZ3Mi
 		Olt7ImRpc3BsYXlWZXJzaW9uIjpbIjEuMCJdfSx7ImJ1bmRsZVZlcnNpb24i
 		OlsiMSJdfSx7ImlPU0FwcEluZm8iOlt7ImFjY2VudENvbG9yIjp7InByZXNl
 		dENvbG9yIjp7InByZXNldENvbG9yIjp7InJhd1ZhbHVlIjoiY3lhbiJ9fX0s
@@ -37,7 +37,7 @@
 		</data>
 		<key>manifestHash</key>
 		<data>
-		SgRZPInibOcsdpla4xUB3xKftZuHeDX6/bxLJnqkjT8=
+		tmtaF6w2GcTFTglcZaNVUvyWNl3SMOBh4Gu6mmKRAvQ=
 		</data>
 		<key>schemaVersion</key>
 		<integer>4</integer>
