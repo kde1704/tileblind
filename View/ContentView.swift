@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @StateObject private var viewModel = GameViewModel()
+    private var audioPlayer = AudioPlayer()
     
     var body: some View {
         let columns = Array(repeating: GridItem(), count: ColorblindnessType.allCases.count)
@@ -26,7 +27,7 @@ struct ContentView: View {
             
             Text("Score")
                 .font(.subheadline)
-            Text("50")
+            Text(String(viewModel.score))
                 .font(.largeTitle)
             
             LazyVGrid(columns: gamecolumns, spacing: 8) {
@@ -35,17 +36,22 @@ struct ContentView: View {
                         index: index,
                         item: viewModel.gridcolors[index],
                         activeColorblindnessFilter: viewModel.activeColorblindnessFilter,
-                        isSelected: viewModel.selectedSquare == index,
+                        isSelected: viewModel.selectedSquares.contains(index),
                         onTap: {
-                            if viewModel.selectedSquare == index {
-                                viewModel.selectedSquare = nil
-                            } else if viewModel.selectedSquare == nil {
-                                viewModel.selectedSquare = index
-                            } 
-                            else if viewModel.gridcolors[viewModel.selectedSquare!] == viewModel.gridcolors[index] {
+                            if let i = viewModel.selectedSquares.firstIndex(of: index) {
+                                viewModel.selectedSquares.remove(at: i)
+                                audioPlayer.onTileDeselect()
+                            } else {
+                                viewModel.selectedSquares.append(index)
+                                audioPlayer.onTileSelect()
+                            }
+                        },
+                        onAnimComplete: {
+                            if viewModel.isWinning {
+                                viewModel.incrementScore()
                                 viewModel.generateNewGrid()
-                                viewModel.selectedSquare = nil
-                                print(viewModel.gridcolors)
+                                viewModel.selectedSquares.removeAll()
+                                audioPlayer.onRightAnswer()
                             }
                         }
                     )

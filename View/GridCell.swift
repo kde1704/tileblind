@@ -6,6 +6,10 @@ struct GridCell: View {
     let activeColorblindnessFilter: ColorblindnessType
     let isSelected: Bool
     let onTap: () -> Void
+    let onAnimComplete: () -> Void
+    
+    let transitionDuration: Double = 0.2
+    let onAnimCompleteDelay: Double = 0.1
     
     var body: some View {
         RoundedRectangle(cornerRadius: 4)
@@ -19,9 +23,16 @@ struct GridCell: View {
                 }
             }
             .scaleEffect(isSelected ? 0.9 : 1.0)
-            .animation(isSelected ? .easeIn(duration: 0.2) : .easeOut(duration: 0.2), value: isSelected)
+            .animation(
+                isSelected ? .easeIn(duration: transitionDuration) : .easeOut(duration: transitionDuration), value: isSelected
+            )
             .onTapGesture {
                 onTap()
+                DispatchQueue.main.asyncAfter(deadline: .now() + transitionDuration + onAnimCompleteDelay) {
+                    onAnimComplete()
+                }
             }
+        
+        
     }
 }

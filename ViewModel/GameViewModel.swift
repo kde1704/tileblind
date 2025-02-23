@@ -1,11 +1,11 @@
 import SwiftUI
 
 class GameViewModel: ObservableObject {
-    @Published var winState: Bool = false
     @Published var activeColorblindnessFilter: ColorblindnessType = ColorblindnessType.Normal
-    @Published var selectedSquare: Int? = nil
+    @Published var selectedSquares: [Int] = []
     
-    @Published var currentGridSize: Int = 5
+    @Published var score: Int = 0
+    @Published var currentGridSize: Int = 3
     
     @Published var gridcolors: [AugColor] = []
     
@@ -15,17 +15,34 @@ class GameViewModel: ObservableObject {
         generateNewGrid()
     }
     
+    var isWinning: Bool {
+        selectedSquares.sorted() == mostOccuringTileIndices.sorted()
+    }
+    
+    func incrementScore() {
+        score += 1
+        if score == 5 {
+            currentGridSize = 4
+        }
+        if score == 10 {
+            currentGridSize = 5
+        }
+        if score == 20 {
+            currentGridSize = 6
+        }
+    }
+    
     func generateNewGrid() {
         gridcolors.removeAll(keepingCapacity: true)
         let choices = AugColor.allCases.filter { $0 != .none}
         var choicesBins: [AugColor: [Int]] = Dictionary(uniqueKeysWithValues: AugColor.allCases.map{ ($0, []) })
         for i in 0..<currentGridSize * currentGridSize {
-            if let x = choices.randomElement() {
-                gridcolors.append(x)
-                choicesBins[x]?.append(i)
-            } else {
+            guard let x = choices.randomElement() else {
                 NSLog("Error: Random choices failed in grid generation.")
+                return
             }
+            gridcolors.append(x)
+            choicesBins[x]?.append(i)
         }
         
         if let maxChoice = choicesBins.max(by: { $0.value.count < $1.value.count }) {
@@ -36,15 +53,16 @@ class GameViewModel: ObservableObject {
                  and take from the other (WLOG give to the first one) */
                 let firstKey = maxima.first!.key
                 let secondKey = maxima[maxima.index(after: maxima.startIndex)].key
-                if var secondArray = choicesBins[secondKey], !secondArray.isEmpty {
-                    let rindex: Int = secondArray.popLast()!
-                    gridcolors[rindex] = firstKey
-                    choicesBins[secondKey] = secondArray
-                    choicesBins[firstKey]?.append(rindex)
-                    mostOccuringTileIndices = choicesBins[firstKey]!
-                } else {
+                guard var secondArray = choicesBins[secondKey], !secondArray.isEmpty else {
                     NSLog("Error: Second array is probably empty.")
+                    return
                 }
+                
+                let rindex: Int = secondArray.popLast()!
+                gridcolors[rindex] = firstKey
+                choicesBins[secondKey] = secondArray
+                choicesBins[firstKey]?.append(rindex)
+                mostOccuringTileIndices = choicesBins[firstKey]!
             } else {
                 mostOccuringTileIndices = maxChoice.value    
             }
