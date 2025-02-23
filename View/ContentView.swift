@@ -2,23 +2,10 @@ import SwiftUI
 
 struct ContentView: View {
     @StateObject private var viewModel = GameViewModel()
-        
+    
     var body: some View {
-        
-        let columns = [
-            GridItem(),
-            GridItem(),
-            GridItem(),
-            GridItem()
-        ]
-        
-        let gamecolumns = [
-            GridItem(),
-            GridItem(),
-            GridItem()
-        ]
-        
-        
+        let columns = Array(repeating: GridItem(), count: 4)
+        let gamecolumns = Array(repeating: GridItem(), count: viewModel.currentGridSize)
         
         VStack {
             LazyVGrid(columns: columns, spacing: 8) {
@@ -28,7 +15,7 @@ struct ContentView: View {
                     }) {
                         Text(item.strValue)
                             .frame(maxWidth: .infinity, minHeight: 40)
-                            .background((viewModel.activeColorblindnessFilter == item) ? Color.orange : Color.blue)
+                            .background(viewModel.activeColorblindnessFilter == item ? Color.orange : Color.blue)
                             .foregroundColor(.white)
                             .cornerRadius(4)
                     }
@@ -37,26 +24,38 @@ struct ContentView: View {
             }
             .padding()
             
-            let gridcolors: [AugColor] = [
-                AugColor.blue, AugColor.blue, AugColor.red,
-                AugColor.green, AugColor.blue, AugColor.red,
-                AugColor.red, AugColor.green, AugColor.blue
-            ]
+            Text("Score")
+                .font(.subheadline)
+            Text("50")
+                .font(.largeTitle)
             
             LazyVGrid(columns: gamecolumns, spacing: 8) {
-                ForEach(gridcolors.indices, id: \.self) { index in
-                    let item = gridcolors[index]
-                    Rectangle()
-                        .fill(Color(item.colorValue(with: viewModel.activeColorblindnessFilter)))
-                        .frame(maxWidth: .infinity, minHeight: 40)
-                        .aspectRatio(1, contentMode: .fill)
-                        .foregroundColor(.white)
-                        .cornerRadius(4)
+                ForEach(viewModel.gridcolors.indices, id: \.self) { index in
+                    GridCell(
+                        index: index,
+                        item: viewModel.gridcolors[index],
+                        activeColorblindnessFilter: viewModel.activeColorblindnessFilter,
+                        isSelected: viewModel.selectedSquare == index,
+                        onTap: {
+                            if viewModel.selectedSquare == index {
+                                viewModel.selectedSquare = nil
+                            } else if viewModel.selectedSquare == nil {
+                                viewModel.selectedSquare = index
+                            } 
+                            else if viewModel.gridcolors[viewModel.selectedSquare!] == viewModel.gridcolors[index] {
+                                print("Hello")
+                                viewModel.generateNewGrid()
+                                viewModel.selectedSquare = nil
+                                print(viewModel.gridcolors)
+                            }
+                        }
+                    )
                 }
             }
             .padding()
-                    
+            .environmentObject(viewModel)
         }
         .padding()
     }
 }
+
