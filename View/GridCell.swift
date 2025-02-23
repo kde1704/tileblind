@@ -15,9 +15,11 @@ struct GridCell: View {
             .overlay {
                 if isSelected {
                     RoundedRectangle(cornerRadius: 4)
-                        .stroke(Color.orange, lineWidth: 2)
+                        .stroke(Color.white, lineWidth: 2)
                 }
             }
+            .scaleEffect(isSelected ? 0.9 : 1.0)
+            .animation(isSelected ? .easeIn(duration: 0.2) : .easeOut(duration: 0.2), value: isSelected)
             .onTapGesture {
                 onTap()
             }

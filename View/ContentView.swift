@@ -4,7 +4,7 @@ struct ContentView: View {
     @StateObject private var viewModel = GameViewModel()
     
     var body: some View {
-        let columns = Array(repeating: GridItem(), count: 4)
+        let columns = Array(repeating: GridItem(), count: ColorblindnessType.allCases.count)
         let gamecolumns = Array(repeating: GridItem(), count: viewModel.currentGridSize)
         
         VStack {
@@ -43,7 +43,6 @@ struct ContentView: View {
                                 viewModel.selectedSquare = index
                             } 
                             else if viewModel.gridcolors[viewModel.selectedSquare!] == viewModel.gridcolors[index] {
-                                print("Hello")
                                 viewModel.generateNewGrid()
                                 viewModel.selectedSquare = nil
                                 print(viewModel.gridcolors)
@@ -56,6 +55,9 @@ struct ContentView: View {
             .environmentObject(viewModel)
         }
         .padding()
+        
+        Text("Select the tiles with the most frequently occuring color")
+            .font(.subheadline)
     }
 }
 
