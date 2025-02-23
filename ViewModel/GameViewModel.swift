@@ -1,22 +1,41 @@
 import SwiftUI
 
 class GameViewModel: ObservableObject {
+    @Published var firstTimeRunning: Bool = true
+    @Published var gameRunning: Bool = false
     @Published var activeColorblindnessFilter: ColorblindnessType = ColorblindnessType.Normal
     @Published var selectedSquares: [Int] = []
-    
     @Published var score: Int = 0
     @Published var currentGridSize: Int = 3
-    
     @Published var gridcolors: [AugColor] = []
     
     var mostOccuringTileIndices: [Int] = []
+    var isWinning: Bool {
+        selectedSquares.sorted() == mostOccuringTileIndices.sorted()
+    }
+    
+    var resetTimer: Bool = false
     
     init() {
         generateNewGrid()
     }
     
-    var isWinning: Bool {
-        selectedSquares.sorted() == mostOccuringTileIndices.sorted()
+    func startGame() {
+        withAnimation(.easeInOut(duration: 0.35)) {
+            gameRunning = true
+            score = 0
+            currentGridSize = 3
+            firstTimeRunning = false
+            generateNewGrid()
+            resetTimer = true
+        }
+    }
+    
+    func endGame() {
+        withAnimation(.easeInOut(duration: 0.35)) {
+            gameRunning = false
+            resetTimer = false
+        }
     }
     
     func incrementScore() {
