@@ -2,7 +2,9 @@ import SwiftUI
 
 struct ContentView: View {
     @StateObject private var viewModel = GameViewModel()
-    private var audioPlayer = AudioPlayer()
+    private let audioPlayer = AudioPlayer()
+    
+    let screenSize: CGSize
     
     var body: some View {
         let columns = Array(repeating: GridItem(), count: ColorblindnessType.allCases.count)
@@ -51,6 +53,7 @@ struct ContentView: View {
                     resetTrigger: $viewModel.resetTimer
                 )            
                 
+                let gridSize = min(screenSize.width / 5 * 3, screenSize.height / 5 * 3)
                 ZStack {
                     LazyVGrid(columns: gamecolumns, spacing: 8) {
                         ForEach(viewModel.gridcolors.indices, id: \.self) { index in
@@ -82,7 +85,6 @@ struct ContentView: View {
                             
                         }
                     }
-                    .frame(maxWidth: 600)
                     .overlay {
                         if !viewModel.gameRunning {
                             RoundedRectangle(cornerRadius: 4)
@@ -104,7 +106,7 @@ struct ContentView: View {
                         }
                     }
                 }
-                
+                .frame(width: gridSize, height: gridSize)
                 
                 HStack {
                     Spacer()

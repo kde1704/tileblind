@@ -3,9 +3,13 @@ import SwiftUI
 @main
 struct MyApp: App {
     var body: some Scene {
+        
         WindowGroup {
-            ContentView()
-                .preferredColorScheme(.dark)
+            GeometryReader { proxy in
+                ContentView(screenSize: proxy.size)
+                    .preferredColorScheme(.dark)
+            }
         }
+
     }
 }

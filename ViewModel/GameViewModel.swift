@@ -37,6 +37,7 @@ class GameViewModel: ObservableObject {
         withAnimation(.easeInOut(duration: 0.35)) {
             gameRunning = false
             resetTimer = false
+            selectedSquares.removeAll()
         }
     }
     

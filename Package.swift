@@ -16,9 +16,10 @@ let package = Package(
         .iOSApplication(
             name: "Tileblind",
             targets: ["AppModule"],
+            teamIdentifier: "N3W889HYWD",
             displayVersion: "1.0",
             bundleVersion: "1",
-            appIcon: .placeholder(icon: .smiley),
+            appIcon: .asset("AppIcon"),
             accentColor: .presetColor(.cyan),
             supportedDeviceFamilies: [
                 .pad,

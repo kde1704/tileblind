@@ -5,7 +5,7 @@ struct GameTimer: View {
     let onTimeEnd: () -> Void
     
     @Binding var resetTrigger: Bool
-    @State private var timeLeft = 90
+    @State private var timeLeft = 120
     @State var timer = Timer.publish(every: 1.0, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -24,7 +24,7 @@ struct GameTimer: View {
             }
             .onChange(of: resetTrigger) { _, newVal in
                 if newVal {
-                    timeLeft = 90
+                    timeLeft = 120
                     timer.upstream.connect().cancel()
                     timer = Timer.publish(every: 1.0, on: .main, in: .common).autoconnect()
                     resetTrigger = false
